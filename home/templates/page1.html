@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <title>Shade Advisor</title>
+    <link rel="stylesheet"
+        href="C:\Users\PALAK\OneDrive\Desktop\sem 3\mini project\django\hello\home\static\bootstrap-4.0.0-dist\css\bootstrap.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Overall body styling */
+        body {
+            background: linear-gradient(to right, rgb(255, 152, 217), rgb(255, 152, 217));
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            animation: backgroundAnimation 10s infinite alternate;
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                background: rgb(255, 152, 217);
+            }
+
+            50% {
+                background: rgb(255, 204, 204);
+            }
+
+            100% {
+                background: rgb(204, 255, 204);
+            }
+        }
+
+        /* Header styling */
+        h1 {
+            color: #000000;
+            font-weight: 700;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(164, 164, 164, 0.5);
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        h2 {
+            color: #000;
+            font-family: 'Verdana', sans-serif;
+            font-weight: 500;
+            font-size: 1.8em;
+            margin: 10px 0;
+        }
+
+        .button-link {
+            display: inline-block;
+            padding: 20px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background-color: #0008ff;
+            /* Blue background color */
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .button-link:hover {
+            background-color: #0056b3;
+            /* Darker blue on hover */
+        }
+
+        /* Slideshow container */
+        .slideshow-container {
+            position: relative;
+            margin: auto;
+            max-width: 1000px;
+            overflow: hidden;
+            /* Hide overflow for horizontal scroll */
+            white-space: nowrap;
+            /* Prevent line breaks */
+        }
+
+        .mySlides {
+            display: inline-block;
+            /* Display slides inline */
+            transition: transform 1.0s ease;
+            /* Smooth transition for sliding */
+        }
+
+        img {
+            width: 80%;
+            border: 5px solid #fff;
+            /* White border around the image */
+            border-radius: 10px;
+            /* Rounded corners */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            /* Shadow for depth */
+            transition: transform 1.0s, box-shadow 0.3s;
+            /* Smooth transition for hover effects */
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            /* Slight zoom effect on hover */
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+            /* Enhanced shadow on hover */
+        }
+
+        /* Navigation dots */
+        .dot {
+            height: 15px;
+            width: 15px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active {
+            background-color: #717171;
+        }
+
+        
+        
+        
+    </style>
+</head>
+
+<body>
+    <h1>WELCOME TO THE WORLD OF PERSONALISED BEAUTY</h1>
+    <h2>Discover the Colours that Elevate Your Natural Beauty</h2>
+    <br>
+
+    <div class="mySlides">
+        <img src="{% static 'images/IMG-20240815-WA0153.jpg' %}" alt="Image showcasing beauty colors" height="600">
+    </div>
+    <div class="mySlides">
+        <img src="{% static 'images/a91be5111a68e48c5ffccf0e883f3aea.jpg' %}" alt="Another beauty color example" height="600">
+    </div>
+    <br>
+    <br>
+        
+    
+
+    <div style="text-align:center;">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <!-- Add more dots as needed -->
+    </div>
+    <br>
+    <h3>Unveil the colors that make you shine with our innovative skin tone matching technology. Our platform provides
+        bespoke
+        color suggestions that harmonize with your unique complexion, ensuring every shade you wear is a perfect fit for
+        your
+        natural allure.</h3>
+
+    <a href='askshadebuddy/' class="button-link">Ask Shade Buddy</a>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            const slides = document.getElementsByClassName("mySlides");
+            const dots = document.getElementsByClassName("dot");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+            slides[slideIndex - 1].style.display = "inline-block";
+            dots[slideIndex - 1].className += " active";
+            setTimeout(showSlides, 5000); // Change image every 5 seconds
+        }
+
+        function changeSlide(n) {
+            slideIndex += n - 1; // Adjust slide index
+            showSlides();
+        }
+
+        function currentSlide(n) {
+            slideIndex = n - 1; // Set slide index to clicked dot
+            showSlides();
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+

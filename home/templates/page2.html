@@ -1,0 +1,219 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shade Advisor - Upload Image</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        body {
+            background: linear-gradient(to right, rgb(255, 152, 217), rgb(255, 204, 204));
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            animation: backgroundAnimation 10s infinite alternate;
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                background: rgb(255, 152, 217);
+            }
+
+            50% {
+                background: rgb(255, 204, 204);
+            }
+
+            100% {
+                background: rgb(204, 255, 204);
+            }
+        }
+
+        h1 {
+            color: #000000;
+            font-weight: 700;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(164, 164, 164, 0.5);
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        h2 {
+            color: #3b68ff;
+            font-weight: 600;
+            font-size: 2.2em;
+            margin: 15px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        h3 {
+            color: #333;
+            font-weight: 500;
+            font-size: 1.8em;
+            margin: 10px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        h4 {
+            color: #007BFF;
+            font-weight: 500;
+            font-size: 1.5em;
+            margin: 10px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        ul li {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease, transform 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        ul li:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="file"],
+        button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s, transform 0.3s;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        input[type="file"]:hover,
+        button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        #photo {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .button-link {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .button-link:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+        <div class="container">
+            <h1>Welcome to Shade Advisor</h1>
+            <h2>How It Works</h2>
+            <h3>
+                <ul>
+                    <li>Upload Your Photo: Start by uploading a clear, well-lit photo of yourself.</li>
+                    <li>Get Analyzed: Our sophisticated algorithm examines your features and identifies your skin undertone.</li>
+                    <li>Receive Your Personalized Palette: Instantly receive a curated color palette designed just for you.
+                    </li>
+                </ul>
+            </h3>
+    
+            <h2>Shade the day your way by transforming your look with our tailored color insights</h2>
+    
+            <div class="slideshow-container">
+                <div class="mySlides">
+                    <img src="{% static 'images/happy-women-clothes-shopping-young-time-picking-perfect-fashionable-outfit-126039548.webp' %}" class="img-fluid" alt="Fashionable Outfit"
+                        height="600" width="800">
+                </div>
+    
+                <h2>Refresh your style by updating your wardrobe</h2>
+    
+                <div class="mySlides">
+                    <img src="{% static 'images/IMG-20240815-WA0156.jpg' %}" class="img-fluid" alt="Fashionable Outfit" height="600"
+                        width="800">
+                </div>
+            </div>
+    
+            <div style="text-align:center;">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+    </div>
+    
+        
+        <form action="{% url 'upload_image' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Analyze</button>
+        </form>
+</body>
+</html>
+
+
+
+

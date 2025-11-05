@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shade Advisor - Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, rgb(255, 152, 217), rgb(255, 152, 217));
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2 {
+            color: #000;
+        }
+        img {
+            display: block;
+            margin: 20px auto;
+            border: 5px solid #fff;
+            border-radius: 10px;
+            max-width: 100%; /* Ensures responsive image */
+            height: auto;
+        }
+        .color-sample {
+            width: 50px;
+            height: 50px;
+            display: inline-block;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            transition: transform 0.2s;
+        }
+        .color-sample:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Analysis Result</h1>
+
+    {% if result %}
+        <h2>{{ result }}</h2>
+        <h2>Uploaded Image:</h2>
+        <img src="{{ image_url }}" alt="Uploaded Image">
+    {% endif %}
+
+    {% if colors %}
+        <h2>Suggested Colors:</h2>
+        <div>
+            {% for color in colors %}
+                <div class="color-sample" style="background-color: rgb({{ color.0 }}, {{ color.1 }}, {{ color.2 }});" title="RGB: ({{ color.0 }}, {{ color.1 }}, {{ color.2 }})"></div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h2>No colors to display.</h2>
+    {% endif %}
+
+    <a href="{% url 'upload_image' %}" class="btn btn-primary">Upload Another Image</a>
+    <br><br>
+</body>
+</html>
