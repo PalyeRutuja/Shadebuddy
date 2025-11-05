@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,52 +11,74 @@
         body {
             background: linear-gradient(to right, rgb(255, 152, 217), rgb(255, 152, 217));
             font-family: 'Arial', sans-serif;
-            color: #333;
             text-align: center;
-            margin: 0;
-            padding: 0;
+            padding: 20px;
         }
-        h1, h2 {
+
+
+        h1,
+        h2 {
             color: #000;
+            font-weight: bold;
         }
+
         img {
-            display: block;
-            margin: 20px auto;
             border: 5px solid #fff;
-            border-radius: 10px;
-            max-width: 50%;
-            height: 25%;
+            border-radius: 12px;
+            max-width: 300px;
+            margin-top: 15px;
         }
-        .color-sample {
-            width: 50px;
-            height: 50px;
+
+        .palette-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .color-box {
+            width: 90px;
+            height: 90px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 2px solid #fff;
             display: inline-block;
-            margin: 5px;
-            border: 1px solid #ccc;
+            /* <-- THIS MAKES THEM SHOW */
         }
     </style>
 </head>
+
 <body>
-    <h1>Analysis Result</h1>
+
+    <h1>ShadeBuddy Analysis Result</h1>
 
     {% if result %}
-        <h2>{{ result }}</h2>
-        <h2>Uploaded Image:</h2>
-        <img src="{{ image_url }}" alt="Uploaded Image">
+    <h2>{{ result }}</h2>
+    {% endif %}
+
+    {% if image_url %}
+    <img src="{{ image_url }}" alt="Uploaded Image">
     {% endif %}
 
     {% if colors %}
-        <h2>Suggested Colors:</h2>
-        <div>
-            {% for color in colors %}
-                <div class="color-sample" style="background-color: rgb({{ color.0 }}, {{ color.1 }}, {{ color.2 }});"></div>
-            {% endfor %}
-        </div>
-    {% else %}
-        <h2>No colors to display.</h2>
+    <h2>Your Personal Color Palette</h2>
+    <div class="palette-container">
+        {% for color in colors %}
+        <div class="color-box" style="background: rgb({{ color.0 }}, {{ color.1 }}, {{ color.2 }});"></div>
+        {% endfor %}
+    </div>
     {% endif %}
 
-    <a href="{% url 'upload_image' %}" class="btn btn-primary">Upload Another Image</a>
-    <br><br>
+
+
+    </div>
+    <p style="margin-top: 20px; font-size: 18px;"><strong>Tip:</strong> These shades will complement your natural skin
+        tone beautifully. Try them in outfits, lipstick, accessories, and backgrounds 🌸</p>
+
+
+    <br>
+    <a href="{% url 'upload_image' %}" class="btn btn-dark btn-lg">Analyze Another Image</a>
+
 </body>
+
 </html>
